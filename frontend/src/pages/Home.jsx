@@ -300,14 +300,14 @@ const HangingLanyardCounter = () => {
   return (
     <div
       className="fixed z-40 pointer-events-none
-             top-[100px] right-5
-             w-[115px] h-[200px]
-             min-[400px]:w-[130px] min-[400px]:h-[225px]
-             sm:top-[62px] sm:right-1 sm:w-[150px] sm:h-[260px]
-             md:top-16     md:right-2 md:w-[190px] md:h-[330px]
-             lg:top-16     lg:right-4 lg:w-[240px] lg:h-[415px]
-             xl:top-4    xl:right-0 xl:w-[280px] xl:h-[485px]
-             2xl:right-8             2xl:w-[320px] 2xl:h-[555px]"
+               top-[60px] right-2
+               w-[155px] h-[268px]
+               min-[400px]:w-[175px] min-[400px]:h-[303px]
+               sm:top-[62px] sm:right-1 sm:w-[195px] sm:h-[338px]
+               md:top-16     md:right-2 md:w-[220px] md:h-[381px]
+               lg:top-16     lg:right-4 lg:w-[250px] lg:h-[433px]
+               xl:top-4      xl:right-0 xl:w-[285px] xl:h-[493px]
+               2xl:right-8             2xl:w-[320px] 2xl:h-[554px]"
     >
       <div className="w-full h-full pointer-events-auto">
         <Lanyard
