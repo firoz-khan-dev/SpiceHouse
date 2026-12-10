@@ -1,29 +1,13 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Minus,
-  Plus,
-  Trash2,
-  ShoppingBag,
-  ArrowLeft,
-  ArrowRight,
-  MapPin,
-  Phone,
-  User,
-  X,
-  CheckCircle2,
-  Copy,
-  Smartphone,
-  ChevronLeft,
-  Check,
-} from "lucide-react";
+import {Minus,Plus,Trash2,ShoppingBag,ArrowLeft,ArrowRight,MapPin,Phone,User,X,CheckCircle2,Copy,Smartphone,ChevronLeft,Check,} from "lucide-react";
 import toast from "react-hot-toast";
 import { useCart } from "../context/CartContext";
 import HoldButton from "../components/HoldButton";
 import SlideCommit from "../components/SlideCommit";
 
-// ✅ .env se
+//  .env se
 const UPI_ID = import.meta.env.VITE_UPI_ID;
 const PAYEE_NAME = import.meta.env.VITE_PAYEE_NAME;
 const QR_API_URL = import.meta.env.VITE_QR_API_URL;
@@ -108,13 +92,13 @@ const Cart = () => {
     }
   };
 
-  // ✅ HoldButton se call hoga
+  // HoldButton se call hoga
   const handleRemove = (item) => {
     updateQuantity(item.id, 0);
     toast.success(`${item.name} removed`);
   };
 
-  // ✅ HoldButton se call hoga
+  // HoldButton se call hoga
   const handleClear = () => {
     clearCart();
     toast.success("Cart cleared");
@@ -143,7 +127,7 @@ const Cart = () => {
 
   const handlePaymentDone = () => {
     setStep("success");
-    toast.success("Order placed successfully! 🎉");
+    toast.success("Order placed successfully! ");
   };
 
   // ─── EMPTY CART ───
@@ -195,7 +179,7 @@ const Cart = () => {
             </p>
           </div>
 
-          {/* ✅ CLEAR — HoldButton */}
+          {/* CLEAR — HoldButton */}
           <HoldButton
             icon={<Trash2 size={13} />}
             doneIcon={<Check size={13} />}
@@ -221,7 +205,7 @@ const Cart = () => {
 
         <div className="grid lg:grid-cols-[1fr_400px] gap-8">
           {/* ITEMS */}
-          <div className="space-y-4">
+          <div className="space-y-4 cursor-pointer">
             <AnimatePresence>
               {cartItems.map((item) => (
                 <motion.div
@@ -232,12 +216,12 @@ const Cart = () => {
                   exit={{ opacity: 0, x: -100 }}
                   className="card flex items-center gap-4 p-4 rounded-2xl"
                 >
-                  <div className="w-20 h-20 md:w-24 md:h-24 shrink-0 rounded-xl overflow-hidden bg-orange-100 flex items-center justify-center">
+                  <div className="w-20 h-20 md:w-24 md:h-24 shrink-0 rounded-xl overflow-hidden bg-orange-100 flex items-center justify-center not-only-of-type: ">
                     {item.img || item.image || item.imageUrl ? (
                       <img
                         src={item.img || item.image || item.imageUrl}
                         alt={item.name}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover "
                         loading="lazy"
                         onError={(e) => {
                           e.target.onerror = null;
@@ -260,7 +244,7 @@ const Cart = () => {
                   </div>
 
                   <div className="flex flex-col items-end gap-2">
-                    {/* ✅ PER-ITEM DELETE — HoldButton */}
+                    {/*  PER-ITEM DELETE — HoldButton */}
                     <HoldButton
                       icon={<Trash2 size={12} />}
                       doneIcon={<Check size={12} />}
@@ -288,16 +272,16 @@ const Cart = () => {
                     <div className="flex items-center gap-1 bg-primary-50 rounded-lg">
                       <button
                         onClick={() => handleUpdate(item, -1)}
-                        className="w-8 h-8 flex items-center justify-center text-primary-600 hover:bg-primary-100 rounded-l-lg transition"
+                        className="w-8 h-8 flex items-center justify-center text-primary-600 hover:bg-primary-100 rounded-l-lg transition cursor-pointer"
                       >
                         <Minus size={14} />
                       </button>
-                      <span className="font-bold text-primary-600 min-w-[24px] text-center text-sm">
+                      <span className="font-bold text-primary-600 min-w-[24px] text-center text-sm  ">
                         {item.qty}
                       </span>
                       <button
                         onClick={() => handleUpdate(item, 1)}
-                        className="w-8 h-8 flex items-center justify-center text-primary-600 hover:bg-primary-100 rounded-r-lg transition"
+                        className="w-8 h-8 flex items-center justify-center text-primary-600 hover:bg-primary-100 rounded-r-lg transition cursor-pointer"
                       >
                         <Plus size={14} />
                       </button>
@@ -334,7 +318,7 @@ const Cart = () => {
                 {cartTotal < FREE_DELIVERY_ABOVE && (
                   <p className="text-xs text-orange-600 bg-orange-50 p-2 rounded-lg">
                     Add ₹{FREE_DELIVERY_ABOVE - cartTotal} more for FREE
-                    delivery 🎉
+                    delivery 
                   </p>
                 )}
               </div>
@@ -346,12 +330,12 @@ const Cart = () => {
               </div>
               <button
                 onClick={openCheckout}
-                className="w-full btn-primary py-4 text-lg flex items-center justify-center gap-2"
+                className="w-full btn-primary py-4 text-lg flex items-center justify-center gap-2 cursor-pointer"
               >
                 Proceed to Checkout <ArrowRight size={20} />
               </button>
               <p className="text-xs text-center text-gray-500 mt-3">
-                🔒 Safe & secure • Pay via UPI
+                 Safe & secure • Pay via UPI
               </p>
             </div>
           </div>
@@ -461,7 +445,7 @@ const Cart = () => {
                       </div>
                     </div>
 
-                    {/* ✅ SLIDE COMMIT */}
+                    {/* SLIDE COMMIT */}
                     <div className="flex justify-center pt-1 overflow-hidden">
                       <SlideCommit
                         label={
@@ -565,7 +549,7 @@ const Cart = () => {
                   </a>
 
                   <div className="bg-green-50 border border-green-200 rounded-xl p-3 mb-3 text-xs text-green-800">
-                    ✅ Payment karne ke baad niche wala button dabayein
+                    Payment karne ke baad niche wala button dabayein
                   </div>
 
                   <button

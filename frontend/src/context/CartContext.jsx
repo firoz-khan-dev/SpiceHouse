@@ -3,7 +3,7 @@ import { createContext, useContext, useState, useEffect } from "react";
 const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
-  // ✅ localStorage se load karo (page refresh pe cart bacha rahe)
+  // localStorage se load karo (page refresh pe cart bacha rahe)
   const [cartItems, setCartItems] = useState(() => {
     try {
       const saved = localStorage.getItem("cart");
@@ -13,12 +13,12 @@ export const CartProvider = ({ children }) => {
     }
   });
 
-  // ✅ har change pe localStorage save karo
+  //  har change pe localStorage save karo
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  // ✅ ADD — image normalize karta hai (img / image / imageUrl sab handle)
+  // ADD — image normalize karta hai (img / image / imageUrl sab handle)
   const addToCart = (item) => {
     setCartItems((prev) => {
       const existing = prev.find((i) => i.id === item.id);
@@ -58,7 +58,7 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  // ✅ UPDATE QUANTITY — 0 ya negative pe remove
+  //  UPDATE QUANTITY — 0 ya negative pe remove
   const updateQuantity = (id, qty) => {
     if (qty <= 0) {
       setCartItems((prev) => prev.filter((i) => i.id !== id));
@@ -69,18 +69,18 @@ export const CartProvider = ({ children }) => {
     );
   };
 
-  // ✅ REMOVE
+  //  REMOVE
   const removeFromCart = (id) => {
     setCartItems((prev) => prev.filter((i) => i.id !== id));
   };
 
-  // ✅ CLEAR
+  //  CLEAR
   const clearCart = () => {
     setCartItems([]);
     localStorage.removeItem("cart");
   };
 
-  // ✅ Auto-calculated values
+  //  Auto-calculated values
   const cartCount = cartItems.reduce((s, i) => s + i.qty, 0);
   const cartTotal = cartItems.reduce((s, i) => s + i.price * i.qty, 0);
 

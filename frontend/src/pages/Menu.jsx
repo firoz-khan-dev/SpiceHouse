@@ -107,7 +107,7 @@ const HoldToDelete = ({ expanded, onExpand, onComplete, holdTime = 1000 }) => {
   );
 };
 
-/* ═══════════════════════════════════════════════════════ */
+
 const DISHES = [
   { id: 1, name: "Paneer Tikka", description: "Grilled cottage cheese with spices and mint chutney", price: 220, category: "Starters", image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600", is_available: true },
   { id: 2, name: "Chicken 65", description: "Spicy deep-fried chicken with curry leaves", price: 260, category: "Starters", image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600", is_available: true },
@@ -120,7 +120,7 @@ const DISHES = [
   { id: 9, name: "Chicken Biryani", description: "Aromatic basmati rice with tender chicken pieces", price: 320, category: "Main Course", image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600", is_available: true },
   { id: 10, name: "Chole Bhature", description: "Spicy chickpeas served with fluffy fried bread", price: 180, category: "Main Course", image: "https://images.unsplash.com/photo-1626074353765-517a681e40be?w=600", is_available: true },
   { id: 11, name: "Gulab Jamun", description: "Soft sweet dumplings in sugar syrup (2 pcs)", price: 80, category: "Desserts", image: "https://www.myindianproducts.com/images/travel/food/gulab-jamun-madhya-pradesh.webp", is_available: true },
-  { id: 12, name: "Rasmalai", description: "Cottage cheese discs in sweetened milk (2 pcs)", price: 100, category: "Desserts", image: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=600", is_available: true },
+  { id: 12, name: "Rasmalai", description: "Cottage cheese discs in sweetened milk (2 pcs)", price: 100, category: "Desserts", image: "https://upload.wikimedia.org/wikipedia/commons/6/62/Rasmalai-_Indian_dessert.JPG", is_available: true },
   { id: 13, name: "Chocolate Brownie", description: "Warm brownie with chocolate sauce", price: 150, category: "Desserts", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600", is_available: true },
   { id: 14, name: "Masala Chai", description: "Indian spiced tea", price: 40, category: "Drinks", image: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600", is_available: true },
   { id: 15, name: "Mango Lassi", description: "Sweet yogurt-based mango drink", price: 80, category: "Drinks", image: "https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?w=600", is_available: true },
@@ -129,33 +129,33 @@ const DISHES = [
   { id: 18, name: "Hara Bhara Kebab", description: "Healthy spinach and green peas kebabs", price: 180, category: "Starters", image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600", is_available: true },
   { id: 19, name: "Veg Manchurian", description: "Crispy vegetable balls tossed in spicy Chinese sauce", price: 190, category: "Starters", image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600", is_available: true },
   { id: 20, name: "Chicken Lollipop", description: "Crispy fried chicken wings with spicy coating", price: 240, category: "Starters", image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600", is_available: true },
-  { id: 21, name: "Crispy Corn", description: "Crunchy sweet corn tossed with spices", price: 160, category: "Starters", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600", is_available: true },
+  { id: 21, name: "Crispy Corn", description: "Crunchy sweet corn tossed with spices", price: 160, category: "Starters", image: "https://upload.wikimedia.org/wikipedia/commons/b/be/Crispy_corn_made_by_me.jpg", is_available: true },
   { id: 22, name: "Tandoori Chicken", description: "Juicy chicken marinated in yogurt and Indian spices", price: 320, category: "Starters", image: "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600", is_available: true },
-  { id: 23, name: "Paneer 65", description: "Spicy fried paneer tossed with curry leaves", price: 230, category: "Starters", image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600", is_available: true },
-  { id: 24, name: "Shahi Paneer", description: "Paneer cooked in rich creamy cashew gravy", price: 290, category: "Main Course", image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", is_available: true },
-  { id: 25, name: "Kadai Paneer", description: "Paneer cooked with capsicum and kadai masala", price: 270, category: "Main Course", image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", is_available: true },
-  { id: 26, name: "Palak Paneer", description: "Fresh paneer cubes in creamy spinach gravy", price: 250, category: "Main Course", image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", is_available: true },
-  { id: 27, name: "Malai Kofta", description: "Soft potato and paneer dumplings in creamy gravy", price: 280, category: "Main Course", image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600", is_available: true },
-  { id: 28, name: "Mix Veg", description: "Seasonal vegetables cooked with Indian spices", price: 210, category: "Main Course", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600", is_available: true },
-  { id: 29, name: "Jeera Rice", description: "Basmati rice tempered with cumin seeds", price: 150, category: "Main Course", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600", is_available: true },
-  { id: 30, name: "Garlic Naan", description: "Soft naan topped with butter and fresh garlic", price: 60, category: "Main Course", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600", is_available: true },
-  { id: 31, name: "Tandoori Roti", description: "Traditional whole wheat bread cooked in tandoor", price: 30, category: "Main Course", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600", is_available: true },
-  { id: 32, name: "Hyderabadi Biryani", description: "Traditional aromatic biryani with rich spices", price: 300, category: "Main Course", image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600", is_available: true },
-  { id: 33, name: "Egg Biryani", description: "Flavourful basmati rice served with boiled eggs", price: 230, category: "Main Course", image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600", is_available: true },
-  { id: 34, name: "Mutton Curry", description: "Tender mutton pieces cooked in spicy Indian gravy", price: 380, category: "Main Course", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600", is_available: true },
-  { id: 35, name: "Chicken Fried Rice", description: "Wok-fried rice with chicken, eggs and vegetables", price: 220, category: "Main Course", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600", is_available: true },
-  { id: 36, name: "Veg Hakka Noodles", description: "Stir-fried noodles with fresh vegetables", price: 180, category: "Main Course", image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600", is_available: true },
-  { id: 37, name: "Rasgulla", description: "Soft and spongy cottage cheese balls in sugar syrup", price: 70, category: "Desserts", image: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=600", is_available: true },
-  { id: 38, name: "Jalebi", description: "Crispy golden spirals dipped in sugar syrup", price: 80, category: "Desserts", image: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=600", is_available: true },
-  { id: 39, name: "Kheer", description: "Traditional creamy rice pudding with dry fruits", price: 90, category: "Desserts", image: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?w=600", is_available: true },
-  { id: 40, name: "Gajar Ka Halwa", description: "Rich carrot pudding prepared with milk and ghee", price: 110, category: "Desserts", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600", is_available: true },
+  { id: 23, name: "Paneer 65", description: "Spicy fried paneer tossed with curry leaves", price: 230, category: "Starters", image: "https://www.maggi.in/sites/default/files/srh_recipes/438121a9e0860e365fadc5791fbf689c.jpg", is_available: true },
+   { id: 24, name: "Shahi Paneer", description: "Paneer cooked in rich creamy cashew gravy", price: 290, category: "Main Course", image: "https://www.sanjanafeasts.co.uk/wp-content/uploads/2020/01/Restaurant-Style-Shahi-Paneer-540x720.jpg", is_available: true },
+  { id: 25, name: "Kadai Paneer", description: "Paneer cooked with capsicum and kadai masala", price: 270, category: "Main Course", image: "https://image.cdn.shpy.in/474920/KadaiPaneer-1771759978294.png?format=webp&width=1200", is_available: true },
+  { id: 26, name: "Palak Paneer", description: "Fresh paneer cubes in creamy spinach gravy", price: 250, category: "Main Course", image: "https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/Palak-Paneer.webp?height=675&impolicy=slurrp-20210601&width=1200", is_available: true },
+  { id: 27, name: "Malai Kofta", description: "Soft potato and paneer dumplings in creamy gravy", price: 280, category: "Main Course", image: "https://static-content.owner.com/menu-items/items/zyjiEXV7G3qu.png?auto=format&q=80&v=1731528169&w=750", is_available: true },
+  { id: 28, name: "Mix Veg", description: "Seasonal vegetables cooked with Indian spices", price: 210, category: "Main Course", image: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Mix_veg.jpg", is_available: true },
+  { id: 29, name: "Jeera Rice", description: "Basmati rice tempered with cumin seeds", price: 150, category: "Main Course", image: "https://static.toiimg.com/thumb/53542259.cms?height=800&imgsize=133039&width=800", is_available: true },
+  { id: 30, name: "Garlic Naan", description: "Soft naan topped with butter and fresh garlic", price: 60, category: "Main Course", image: "https://upload.wikimedia.org/wikipedia/commons/8/81/Garlic_naan_1.jpg", is_available: true },
+  { id: 31, name: "Tandoori Roti", description: "Traditional whole wheat bread cooked in tandoor", price: 30, category: "Main Course", image: "https://sinfullyspicy.com/wp-content/uploads/2024/05/1200-by-1200-images.jpg", is_available: true },
+  { id: 32, name: "Hyderabadi Biryani", description: "Traditional aromatic biryani with rich spices", price: 300, category: "Main Course", image: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto/FOOD_CATALOG/IMAGES/CMS/2025/9/4/a3c6d798-37c1-4ee4-97a8-1672f62f71c5_21d213b4-c29c-47f4-8be6-040254c03a04.jpg", is_available: true },
+  { id: 33, name: "Egg Biryani", description: "Flavourful basmati rice served with boiled eggs", price: 230, category: "Main Course", image: "https://static-content.owner.com/funnel/images/5b1328ef-c1f6-4dad-9132-56c4cdede40c?auto=format&q=80&v=9742055874&w=3840", is_available: true },
+  { id: 34, name: "Mutton Curry", description: "Tender mutton pieces cooked in spicy Indian gravy", price: 380, category: "Main Course", image: "https://www.livehindustan.com/lh-img/uploadimage/library/2022/07/08/16_9/16_9_6/mutton_curry_1657285905.jpg", is_available: true },
+  { id: 35, name: "Chicken Fried Rice", description: "Wok-fried rice with chicken, eggs and vegetables", price: 220, category: "Main Course", image: "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/chinese_chicken_fried_rice.jpg", is_available: true },
+  { id: 36, name: "Veg Hakka Noodles", description: "Stir-fried noodles with fresh vegetables", price: 180, category: "Main Course", image: "https://thehiddenveggies.com/wp-content/uploads/2021/09/vegetable-hakka-noodles-sq-1024x1024.jpg", is_available: true },
+  { id: 37, name: "Rasgulla", description: "Soft and spongy cottage cheese balls in sugar syrup", price: 70, category: "Desserts", image: "https://newindiansupermarket.com/cdn/shop/articles/rasgulla-rosogulla-indian-sweet-food.jpg?v=1723452265&width=1200", is_available: true },
+  { id: 38, name: "Jalebi", description: "Crispy golden spirals dipped in sugar syrup", price: 80, category: "Desserts", image: "https://arorasweets.co.in/images/jalebi.webp", is_available: true },
+  { id: 39, name: "Kheer", description: "Traditional creamy rice pudding with dry fruits", price: 90, category: "Desserts", image: "https://sadiastiffinservice.ca/cdn/shop/products/Indian-Rice-Kheer-500x500.jpg?v=1643735198", is_available: true },
+  { id: 40, name: "Gajar Ka Halwa", description: "Rich carrot pudding prepared with milk and ghee", price: 110, category: "Desserts", image: "https://images.slurrp.com/prod/recipe_images/transcribe/dessert/Gujrela.webp", is_available: true },
   { id: 41, name: "Vanilla Ice Cream", description: "Classic creamy vanilla ice cream", price: 80, category: "Desserts", image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600", is_available: true },
-  { id: 42, name: "Chocolate Brownie Sundae", description: "Chocolate brownie served with vanilla ice cream", price: 180, category: "Desserts", image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600", is_available: true },
-  { id: 43, name: "Sweet Lassi", description: "Traditional chilled sweet yogurt drink", price: 70, category: "Drinks", image: "https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?w=600", is_available: true },
-  { id: 44, name: "Strawberry Milkshake", description: "Fresh strawberry blended with chilled milk", price: 130, category: "Drinks", image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600", is_available: true },
-  { id: 45, name: "Oreo Shake", description: "Creamy milkshake blended with Oreo cookies", price: 150, category: "Drinks", image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600", is_available: true },
-  { id: 46, name: "Fresh Orange Juice", description: "Freshly squeezed orange juice", price: 90, category: "Drinks", image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600", is_available: true },
-  { id: 47, name: "Watermelon Juice", description: "Refreshing fresh watermelon juice", price: 80, category: "Drinks", image: "https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?w=600", is_available: true },
+  { id: 42, name: "Chocolate Brownie Sundae", description: "Chocolate brownie served with vanilla ice cream", price: 180, category: "Desserts", image: "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/brownie_sundae.jpg", is_available: true },
+  { id: 43, name: "Sweet Lassi", description: "Traditional chilled sweet yogurt drink", price: 70, category: "Drinks", image: "https://www.indianveggiedelight.com/wp-content/uploads/2023/01/sweet-lassi-recipe.jpg", is_available: true },
+  { id: 44, name: "Strawberry Milkshake", description: "Fresh strawberry blended with chilled milk", price: 130, category: "Drinks", image: "https://www.skinnymixes.com/cdn/shop/files/1_520x500_e6f5d198-da55-4750-b47f-de1e7ab947cc_1024x1024.jpg?v=1724445853", is_available: true },
+  { id: 45, name: "Oreo Shake", description: "Creamy milkshake blended with Oreo cookies", price: 150, category: "Drinks", image: "https://assets.touch2success.com/static/c5da8c3b32b8cc9fc8d76de87e85ec0a/img/1763397327phpKNHVPV.jpg", is_available: true },
+  { id: 46, name: "Fresh Orange Juice", description: "Freshly squeezed orange juice", price: 90, category: "Drinks", image: "https://cdn.pixabay.com/photo/2016/08/23/15/52/fresh-orange-juice-1614822_1280.jpg", is_available: true },
+  { id: 47, name: "Watermelon Juice", description: "Refreshing fresh watermelon juice", price: 80, category: "Drinks", image: "https://cdn.pixabay.com/photo/2017/06/24/18/59/melon-2438503_1280.jpg", is_available: true }
 ];
 
 const CAROUSEL_ITEMS = [
@@ -284,7 +284,7 @@ const Menu = () => {
 
       {/* DISHES GRID */}
       <div className="max-w-7xl mx-auto px-6 py-10">
-        <div className="flex items-end justify-between gap-4 mb-8">
+        <div className="flex items-end justify-between gap-4 mb-8 ">
           <div>
             <motion.h2 key={`${category}-${search}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
               {search ? (<>Results for <span className="text-orange-600">"{search}"</span></>) : category === "All" ? "All Dishes" : category}
@@ -294,7 +294,7 @@ const Menu = () => {
             </p>
           </div>
           {search && (
-            <button onClick={() => setSearch("")} className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+            <button onClick={() => setSearch("")} className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors ">
               <X size={14} /> Clear
             </button>
           )}
@@ -364,7 +364,7 @@ const Menu = () => {
                     <button
                       onClick={() => handleAdd(item)}
                       disabled={!item.is_available}
-                      className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-700 hover:to-orange-600 shadow-md shadow-orange-500/20 hover:shadow-lg hover:shadow-orange-500/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none active:scale-[0.97]"
+                     className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 text-sm font-semibold rounded-xl text-white bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-700 hover:to-orange-600 shadow-md shadow-orange-500/20 hover:shadow-lg hover:shadow-orange-500/30 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none active:scale-[0.97]"
                     >
                       <Plus size={16} />
                       {item.is_available ? (qty > 0 ? `Add More (${qty})` : "Add to Cart") : "Unavailable"}

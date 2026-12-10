@@ -14,7 +14,7 @@ import { useCart } from "../context/CartContext";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
-  const { cartCount } = useCart(); // ✅ cartCount use karo
+  const { cartCount } = useCart(); //  cartCount use karo
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
