@@ -1,16 +1,31 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import {Minus,Plus,Trash2,ShoppingBag,ArrowLeft,ArrowRight,MapPin,Phone,User,X,CheckCircle2,Copy,Smartphone,ChevronLeft,Check,} from "lucide-react";
+import {
+  Minus,
+  Plus,
+  Trash2,
+  ShoppingBag,
+  ArrowLeft,
+  ArrowRight,
+  MapPin,
+  Phone,
+  User,
+  X,
+  CheckCircle2,
+  Copy,
+  Smartphone,
+  ChevronLeft,
+  Check,
+} from "lucide-react";
 import toast from "react-hot-toast";
 import { useCart } from "../context/CartContext";
 import HoldButton from "../components/HoldButton";
 import SlideCommit from "../components/SlideCommit";
 
-//  .env se
+// .env se
 const UPI_ID = import.meta.env.VITE_UPI_ID;
 const PAYEE_NAME = import.meta.env.VITE_PAYEE_NAME;
-const QR_API_URL = import.meta.env.VITE_QR_API_URL;
 
 const DELIVERY_FEE = Number(import.meta.env.VITE_DELIVERY_FEE) || 40;
 const FREE_DELIVERY_ABOVE =
@@ -40,9 +55,9 @@ const Cart = () => {
 
   const upiLink = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(
     PAYEE_NAME,
-  )}&am=${grandTotal}&cu=INR&tn=${encodeURIComponent(`Order ${orderId || ""}`)}`;
-
-  const qrUrl = `${QR_API_URL}?size=320x320&data=${encodeURIComponent(upiLink)}`;
+  )}&am=${grandTotal}&cu=INR&tn=${encodeURIComponent(
+    `Order ${orderId || ""}`,
+  )}`;
 
   const copyUpiId = async () => {
     try {
@@ -92,13 +107,11 @@ const Cart = () => {
     }
   };
 
-  // HoldButton se call hoga
   const handleRemove = (item) => {
     updateQuantity(item.id, 0);
     toast.success(`${item.name} removed`);
   };
 
-  // HoldButton se call hoga
   const handleClear = () => {
     clearCart();
     toast.success("Cart cleared");
@@ -127,7 +140,7 @@ const Cart = () => {
 
   const handlePaymentDone = () => {
     setStep("success");
-    toast.success("Order placed successfully! ");
+    toast.success("Order placed successfully! 🎉");
   };
 
   // ─── EMPTY CART ───
@@ -216,12 +229,12 @@ const Cart = () => {
                   exit={{ opacity: 0, x: -100 }}
                   className="card flex items-center gap-4 p-4 rounded-2xl"
                 >
-                  <div className="w-20 h-20 md:w-24 md:h-24 shrink-0 rounded-xl overflow-hidden bg-orange-100 flex items-center justify-center not-only-of-type: ">
+                  <div className="w-20 h-20 md:w-24 md:h-24 shrink-0 rounded-xl overflow-hidden bg-orange-100 flex items-center justify-center">
                     {item.img || item.image || item.imageUrl ? (
                       <img
                         src={item.img || item.image || item.imageUrl}
                         alt={item.name}
-                        className="w-full h-full object-cover "
+                        className="w-full h-full object-cover"
                         loading="lazy"
                         onError={(e) => {
                           e.target.onerror = null;
@@ -244,7 +257,6 @@ const Cart = () => {
                   </div>
 
                   <div className="flex flex-col items-end gap-2">
-                    {/*  PER-ITEM DELETE — HoldButton */}
                     <HoldButton
                       icon={<Trash2 size={12} />}
                       doneIcon={<Check size={12} />}
@@ -268,7 +280,6 @@ const Cart = () => {
                       onHold={() => handleRemove(item)}
                     />
 
-                    {/* Qty stepper */}
                     <div className="flex items-center gap-1 bg-primary-50 rounded-lg">
                       <button
                         onClick={() => handleUpdate(item, -1)}
@@ -276,7 +287,7 @@ const Cart = () => {
                       >
                         <Minus size={14} />
                       </button>
-                      <span className="font-bold text-primary-600 min-w-[24px] text-center text-sm  ">
+                      <span className="font-bold text-primary-600 min-w-[24px] text-center text-sm">
                         {item.qty}
                       </span>
                       <button
@@ -318,7 +329,7 @@ const Cart = () => {
                 {cartTotal < FREE_DELIVERY_ABOVE && (
                   <p className="text-xs text-orange-600 bg-orange-50 p-2 rounded-lg">
                     Add ₹{FREE_DELIVERY_ABOVE - cartTotal} more for FREE
-                    delivery 
+                    delivery
                   </p>
                 )}
               </div>
@@ -335,7 +346,7 @@ const Cart = () => {
                 Proceed to Checkout <ArrowRight size={20} />
               </button>
               <p className="text-xs text-center text-gray-500 mt-3">
-                 Safe & secure • Pay via UPI
+                Safe & secure • Pay via UPI
               </p>
             </div>
           </div>
@@ -368,7 +379,7 @@ const Cart = () => {
                 </button>
               )}
 
-              {/* STEP 1 */}
+              {/* STEP 1 — DETAILS */}
               {step === "details" && (
                 <>
                   <div className="mb-6">
@@ -445,7 +456,6 @@ const Cart = () => {
                       </div>
                     </div>
 
-                    {/* SLIDE COMMIT */}
                     <div className="flex justify-center pt-1 overflow-hidden">
                       <SlideCommit
                         label={
@@ -457,7 +467,7 @@ const Cart = () => {
                         errorLabel="Fill details first"
                         onConfirm={confirmDetails}
                         onDone={() => {
-                          toast.success("Details confirmed! Scan QR to pay");
+                          toast.success("Details confirmed! Proceed to pay");
                           setStep("payment");
                         }}
                         onError={(reason) =>
@@ -483,7 +493,7 @@ const Cart = () => {
                 </>
               )}
 
-              {/* STEP 2 — PAYMENT */}
+              {/* STEP 2 — PAYMENT (QR REMOVED) */}
               {step === "payment" && (
                 <>
                   <button
@@ -493,29 +503,19 @@ const Cart = () => {
                     <ChevronLeft size={16} /> Back
                   </button>
 
-                  <div className="text-center mb-4">
+                  <div className="text-center mb-5">
                     <p className="text-xs font-semibold text-primary-600 tracking-[0.2em] uppercase mb-1">
                       Step 2 of 2
                     </p>
                     <h2 className="text-2xl font-display font-extrabold text-gray-900">
-                      Scan & Pay
+                      Pay via UPI
                     </h2>
                     <p className="text-sm text-gray-500 mt-1">
                       GPay • PhonePe • Paytm • any UPI app
                     </p>
                   </div>
 
-                  <div className="flex justify-center mb-4">
-                    <div className="p-4 bg-white rounded-2xl border-2 border-primary-100 shadow-sm">
-                      <img
-                        src={qrUrl}
-                        alt="UPI QR Code"
-                        className="w-64 h-64 object-contain"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="text-center mb-4">
+                  <div className="text-center mb-5">
                     <p className="text-sm text-gray-500">Amount to pay</p>
                     <p className="text-4xl font-extrabold text-primary-600">
                       ₹{grandTotal}
@@ -527,14 +527,14 @@ const Cart = () => {
                     )}
                   </div>
 
-                  <div className="flex items-center justify-center gap-2 mb-4 text-sm">
+                  <div className="flex items-center justify-center gap-2 mb-4 text-sm bg-orange-50 rounded-xl py-3 px-3">
                     <span className="text-gray-600">UPI ID:</span>
-                    <span className="font-mono font-semibold text-gray-900">
+                    <span className="font-mono font-semibold text-gray-900 break-all">
                       {UPI_ID}
                     </span>
                     <button
                       onClick={copyUpiId}
-                      className="text-primary-600 hover:text-primary-700"
+                      className="text-primary-600 hover:text-primary-700 shrink-0"
                       aria-label="Copy UPI ID"
                     >
                       <Copy size={14} />
